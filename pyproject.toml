@@ -90,3 +90,7 @@ python_version = "3.11"
 strict = true
 warn_return_any = true
 warn_unused_configs = true
+
+[tool.mutmut]
+paths_to_mutate = ["src/pci_643_script_sentinel/"]
+tests_dir = ["tests/"]
