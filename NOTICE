@@ -1,0 +1,9 @@
+pci-643-script-sentinel
+Copyright 2026 Serhii Kupriienko
+
+This product includes software developed for PCI DSS 4.0.1 (Requirements 6.4.3 and 11.6.1)
+clientless CSP report-to ingestion, checkout SRI SHA-384 verification,
+HTTP security-header drift detection, and SHA-256 WORM QSA evidence generation.
+
+Licensed under the Apache License, Version 2.0 (see LICENSE) for the open-source core,
+with optional Commercial Seed ($129/mo) License terms (see LICENSE-COMMERCIAL.md).

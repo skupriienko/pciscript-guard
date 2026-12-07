@@ -1,0 +1,92 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pci-643-script-sentinel"
+version = "1.0.0"
+description = "Zero-dependency clientless PCI DSS 4.0.1 (6.4.3 & 11.6.1) CSP report-to ingestor, checkout SRI SHA-384 verifier, HTTP security-header drift detector, and SHA-256 WORM QSA evidence vault"
+readme = "README.md"
+authors = [
+  { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
+]
+license = "Apache-2.0"
+license-files = ["LICENSE", "LICENSE-COMMERCIAL.md", "NOTICE"]
+requires-python = ">=3.11"
+keywords = [
+  "pci-dss",
+  "pci-643",
+  "pci-1161",
+  "csp",
+  "sri",
+  "sha384",
+  "worm",
+  "qsa",
+  "saq-a-ep",
+  "magecart",
+  "mcp"
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Financial and Insurance Industry",
+  "Intended Audience :: Information Technology",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Rust",
+  "Topic :: Security",
+  "Topic :: Software Development :: Quality Assurance",
+  "Typing :: Typed"
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "pytest-cov>=5.0.0",
+  "ruff>=0.4.0",
+  "mypy>=1.10.0",
+  "bandit>=1.7.0",
+  "build>=1.2.0"
+]
+
+[project.scripts]
+pci-643-script-sentinel = "pci_643_script_sentinel.cli:main"
+pci-643-script-sentinel-mcp = "pci_643_script_sentinel.mcp_server:main"
+
+[project.urls]
+Homepage = "https://skupriienko.github.io/"
+Repository = "https://github.com/skupriienko/pci-643-script-sentinel"
+Interactive_Lab = "https://skupriienko.github.io/#ai-lab"
+Issues = "https://github.com/skupriienko/pci-643-script-sentinel/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pci_643_script_sentinel = ["py.typed", "rust_core/py.typed"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-v --strict-markers"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "S"]
+ignore = []
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_configs = true

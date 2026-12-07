@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  rust-and-python:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build & test Safe Rust worker
+        run: |
+          cargo test --manifest-path rust/Cargo.toml
+          cargo build --release --manifest-path rust/Cargo.toml
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install dev dependencies
+        run: python -m pip install -e ".[dev]"
+      - name: Run ruff, mypy, bandit
+        run: |
+          ruff check src tests examples
+          mypy --strict src
+          bandit -q -r src
+      - name: Run 5-tier pytest suite
+        run: PYTHONPATH=src pytest -q -W error
+      - name: Run examples
+        run: |
+          PYTHONPATH=src python examples/01_quickstart.py
+          PYTHONPATH=src python examples/02_real_world_pipeline.py
+          PYTHONPATH=src python examples/03_edge_cases_and_benchmark.py

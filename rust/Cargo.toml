@@ -1,0 +1,22 @@
+[package]
+name = "pci-643-worker"
+version = "1.0.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Pure Safe Rust worker for pci-643-script-sentinel (SHA-256, SRI SHA-384, CSP fingerprinting, HTML script extraction)"
+
+[lib]
+name = "pci_643_worker"
+path = "src/lib.rs"
+
+[[bin]]
+name = "pci-643-worker"
+path = "src/main.rs"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
