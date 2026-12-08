@@ -1,6 +1,6 @@
 #![forbid(unsafe_code)]
 
-//! Pure Safe Rust worker library for `pci-643-script-sentinel` (RB-ENG-11).
+//! Pure Safe Rust worker library for `pciscript-guard` (RB-ENG-11).
 //!
 //! Provides deterministic SHA-256, SRI `sha384-<base64>`, CSP report
 //! fingerprinting, and checkout HTML `<script>` extraction with zero `unsafe`.
@@ -331,7 +331,7 @@ pub fn handle_worker_request(line: &str) -> String {
     }
     let op = extract_json_string_field(trimmed, "op").unwrap_or_default();
     match op.as_str() {
-        "ping" => r#"{"ok":true,"worker":"pci-643-worker","version":"1.0.0"}"#.to_string(),
+        "ping" => r#"{"ok":true,"worker":"pci-643-worker","version":"1.0.1"}"#.to_string(),
         "sha256_hex" => {
             let payload = extract_json_string_field(trimmed, "data").unwrap_or_default();
             let digest = sha256_hex(payload.as_bytes());

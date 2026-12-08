@@ -7,7 +7,7 @@ use pci_643_worker::handle_worker_request;
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     if args.iter().any(|a| a == "--version") {
-        println!("pci-643-worker 1.0.0");
+        println!("pci-643-worker 1.0.1");
         return;
     }
 

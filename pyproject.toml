@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "pci-643-script-sentinel"
-version = "1.0.0"
-description = "Zero-dependency clientless PCI DSS 4.0.1 (6.4.3 & 11.6.1) CSP report-to ingestor, checkout SRI SHA-384 verifier, HTTP security-header drift detector, and SHA-256 WORM QSA evidence vault"
+name = "pciscript-guard"
+version = "1.0.1"
+description = "Stop paying $500-$2,000/mo for third-party checkout JS agents: clientless PCI DSS 4.0.1 (6.4.3 & 11.6.1) CSP report-to ingestor, SRI SHA-384 verifier, HTTP header drift detector, and SHA-256 WORM QSA vault"
 readme = "README.md"
 authors = [
   { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
@@ -54,20 +54,20 @@ dev = [
 ]
 
 [project.scripts]
-pci-643-script-sentinel = "pci_643_script_sentinel.cli:main"
-pci-643-script-sentinel-mcp = "pci_643_script_sentinel.mcp_server:main"
+pciscript-guard = "pciscript_guard.cli:main"
+pciscript-guard-mcp = "pciscript_guard.mcp_server:main"
 
 [project.urls]
 Homepage = "https://skupriienko.github.io/"
-Repository = "https://github.com/skupriienko/pci-643-script-sentinel"
+Repository = "https://github.com/skupriienko/pciscript-guard"
 Interactive_Lab = "https://skupriienko.github.io/#ai-lab"
-Issues = "https://github.com/skupriienko/pci-643-script-sentinel/issues"
+Issues = "https://github.com/skupriienko/pciscript-guard/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-pci_643_script_sentinel = ["py.typed", "rust_core/py.typed"]
+pciscript_guard = ["py.typed", "rust_core/py.typed"]
 
 [tool.pytest.ini_options]
 minversion = "8.0"
@@ -92,5 +92,5 @@ warn_return_any = true
 warn_unused_configs = true
 
 [tool.mutmut]
-paths_to_mutate = ["src/pci_643_script_sentinel/"]
+paths_to_mutate = ["src/pciscript_guard/"]
 tests_dir = ["tests/"]

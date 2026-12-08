@@ -1,4 +1,4 @@
-"""Dual-contour Community Seed ($129/mo) license guard for pci-643-script-sentinel."""
+"""Dual-contour Community Seed ($129/mo) license guard for pciscript-guard."""
 
 from __future__ import annotations
 

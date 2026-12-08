@@ -6,8 +6,8 @@ import json
 from io import BytesIO
 from pathlib import Path
 
-from pci_643_script_sentinel import RustWorkerClient, cli, mcp_server
-from pci_643_script_sentinel.rust_core import fallback
+from pciscript_guard import RustWorkerClient, cli, mcp_server
+from pciscript_guard.rust_core import fallback
 
 
 def test_rust_worker_ipc_matches_python_fallback() -> None:

@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import json
 
-from pci_643_script_sentinel import mcp_server, scan_checkout_html
-from pci_643_script_sentinel.plane_a_csp import ingest_csp_reports
+from pciscript_guard import mcp_server, scan_checkout_html
+from pciscript_guard.plane_a_csp import ingest_csp_reports
 
 
 def test_fuzz_malformed_html_never_crashes() -> None:

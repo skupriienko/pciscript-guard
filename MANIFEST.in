@@ -3,7 +3,7 @@ include LICENSE-COMMERCIAL.md
 include NOTICE
 include README.md
 include CHANGELOG.md
-recursive-include src/pci_643_script_sentinel py.typed
+recursive-include src/pciscript_guard py.typed
 recursive-include examples *.py
 recursive-include docs *.md
 recursive-include rust Cargo.toml *.rs

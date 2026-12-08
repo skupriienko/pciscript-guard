@@ -103,7 +103,7 @@ class RustWorkerClient:
         resp = self._request({"op": "ping"})
         if resp is not None:
             return resp
-        return {"ok": True, "worker": "python-fallback", "version": "1.0.0"}
+        return {"ok": True, "worker": "python-fallback", "version": "1.0.1"}
 
     def sha256_hex(self, data: bytes) -> str:
         """Compute SHA-256 hex digest via Rust worker when UTF-8 safe, else Python fallback."""

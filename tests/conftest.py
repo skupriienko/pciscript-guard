@@ -1,4 +1,4 @@
-"""Shared pytest fixtures for pci-643-script-sentinel."""
+"""Shared pytest fixtures for pciscript-guard."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import hmac
 
 import pytest
 
-from pci_643_script_sentinel import (
+from pciscript_guard import (
     AuthorizedScriptEntry,
     ScriptInventoryRegistry,
     get_worker_client,

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import time
 
-from pci_643_script_sentinel import (
+from pciscript_guard import (
     RustWorkerClient,
     diff_security_headers,
     scan_checkout_html,

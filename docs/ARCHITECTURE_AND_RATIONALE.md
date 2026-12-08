@@ -1,4 +1,4 @@
-# Architecture & Rationale (`pci-643-script-sentinel`)
+# Architecture & Rationale (`pciscript-guard`)
 
 ## 1. Problem Statement (PCI DSS 4.0.1 `6.4.3` & `11.6.1`)
 
@@ -18,4 +18,4 @@ Browser (0 bytes of vendor JS)
 
 ## 3. Pure Safe Rust Worker (`RB-ENG-11`)
 
-`rust/src/{lib.rs,main.rs}` enforces `#![forbid(unsafe_code)]` and compiles to `pci-643-worker` with zero external crates. Python communicates over persistent `--worker` JSON-line stdio subprocess IPC (`src/pci_643_script_sentinel/rust_core/worker.py`) and automatically falls back to `fallback.py` if the compiled binary is absent.
+`rust/src/{lib.rs,main.rs}` enforces `#![forbid(unsafe_code)]` and compiles to `pci-643-worker` with zero external crates. Python communicates over persistent `--worker` JSON-line stdio subprocess IPC (`src/pciscript_guard/rust_core/worker.py`) and automatically falls back to `fallback.py` if the compiled binary is absent.

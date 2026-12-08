@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from pci_643_script_sentinel import (
+from pciscript_guard import (
     AuthorizedScriptEntry,
     ScriptInventoryRegistry,
     WormAuditVault,

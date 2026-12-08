@@ -1,4 +1,4 @@
-"""MCP 2026-07-28 stdio JSON-RPC 2.0 server for pci-643-script-sentinel."""
+"""MCP 2026-07-28 stdio JSON-RPC 2.0 server for pciscript-guard."""
 
 from __future__ import annotations
 
@@ -17,8 +17,8 @@ from .plane_c_worm import (
 
 MCP_PROTOCOL_VERSION = "2026-07-28"
 MAX_MESSAGE_BYTES = 4 * 1024 * 1024  # 4 MiB stdio frame guard
-SERVER_NAME = "pci-643-script-sentinel"
-SERVER_VERSION = "1.0.0"
+SERVER_NAME = "pciscript-guard"
+SERVER_VERSION = "1.0.1"
 
 _TOOLS: list[dict[str, Any]] = [
     {
@@ -380,7 +380,7 @@ def serve_stdio(stdin: BinaryIO | None = None, stdout: BinaryIO | None = None) -
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Entrypoint for pci-643-script-sentinel-mcp."""
+    """Entrypoint for pciscript-guard-mcp."""
     _ = argv
     return serve_stdio()
 

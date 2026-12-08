@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from pci_643_script_sentinel import (
+from pciscript_guard import (
     AuthorizedScriptEntry,
     ScriptInventoryRegistry,
     WormAuditVault,

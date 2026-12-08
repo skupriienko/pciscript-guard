@@ -19,5 +19,5 @@ RUN pip install --no-cache-dir . && \
 
 USER sentinel
 
-ENTRYPOINT ["pci-643-script-sentinel"]
+ENTRYPOINT ["pciscript-guard"]
 CMD ["--version"]

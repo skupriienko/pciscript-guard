@@ -1,4 +1,4 @@
-"""Command-line interface for pci-643-script-sentinel."""
+"""Command-line interface for pciscript-guard."""
 
 from __future__ import annotations
 
@@ -44,10 +44,10 @@ def _print_json(data: Any) -> None:
 def build_parser() -> argparse.ArgumentParser:
     """Build the top-level CLI argument parser."""
     parser = argparse.ArgumentParser(
-        prog="pci-643-script-sentinel",
+        prog="pciscript-guard",
         description="Clientless PCI DSS 4.0.1 (6.4.3 & 11.6.1) Script, CSP report-to, SRI SHA-384 & WORM Sentinel",
     )
-    parser.add_argument("--version", action="version", version="pci-643-script-sentinel 1.0.0")
+    parser.add_argument("--version", action="version", version="pciscript-guard 1.0.1")
     sub = parser.add_subparsers(dest="command", required=True)
 
     p_scan = sub.add_parser("scan-html", help="Scan checkout HTML for scripts, SRI SHA-384 & 1:1 justifications.")
@@ -106,7 +106,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """CLI entrypoint for pci-643-script-sentinel."""
+    """CLI entrypoint for pciscript-guard."""
     parser = build_parser()
     args = parser.parse_args(argv)
 

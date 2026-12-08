@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from pci_643_script_sentinel import RustWorkerClient, diff_security_headers, ingest_csp_reports
-from pci_643_script_sentinel.rust_core import fallback
+from pciscript_guard import RustWorkerClient, diff_security_headers, ingest_csp_reports
+from pciscript_guard.rust_core import fallback
 
 
 def test_property_rust_and_python_hash_equivalence() -> None:
