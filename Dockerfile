@@ -1,9 +1,9 @@
-FROM rust:1.83-slim AS rust-builder
+FROM rust:1.100-slim AS rust-builder
 WORKDIR /build
 COPY rust/ ./rust/
 RUN cargo build --release --manifest-path rust/Cargo.toml
 
-FROM python:3.11-slim
+FROM python:3.13-slim
 WORKDIR /app
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
