@@ -1,10 +1,10 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=75.0.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "pciscript-guard"
-version = "1.0.1"
+version = "1.0.2"
 description = "Stop paying $500-$2,000/mo for third-party checkout JS agents: clientless PCI DSS 4.0.1 (6.4.3 & 11.6.1) CSP report-to ingestor, SRI SHA-384 verifier, HTTP header drift detector, and SHA-256 WORM QSA vault"
 readme = "README.md"
 authors = [
@@ -47,8 +47,8 @@ dependencies = []
 dev = [
   "pytest>=8.0.0",
   "pytest-cov>=5.0.0",
-  "ruff>=0.4.0",
-  "mypy>=1.10.0",
+  "ruff>=0.11.0",
+  "mypy>=1.14.0",
   "bandit>=1.7.0",
   "build>=1.2.0"
 ]

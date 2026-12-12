@@ -1,6 +1,6 @@
 [package]
 name = "pci-643-worker"
-version = "1.0.1"
+version = "1.0.2"
 edition = "2021"
 license = "Apache-2.0"
 description = "Pure Safe Rust worker for pciscript-guard (SHA-256, SRI SHA-384, CSP fingerprinting, HTML script extraction)"

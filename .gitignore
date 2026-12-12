@@ -22,3 +22,8 @@ mutants/
 *.sqlite3
 *.db-wal
 *.db-shm
+
+*$py.class
+target/
+htmlcov/
+venv/
