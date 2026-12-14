@@ -3,7 +3,7 @@ WORKDIR /build
 COPY rust/ ./rust/
 RUN cargo build --release --manifest-path rust/Cargo.toml
 
-FROM python:3.13-slim
+FROM python:3.15-slim
 WORKDIR /app
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
