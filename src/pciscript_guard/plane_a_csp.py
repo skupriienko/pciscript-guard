@@ -160,9 +160,7 @@ def _normalize_single_report(item: dict[str, Any]) -> tuple[str, dict[str, Any]]
                 "document_uri": _as_str(
                     item.get("document_uri") or item.get("document-uri") or item.get("documentURL")
                 ),
-                "blocked_uri": _as_str(
-                    item.get("blocked_uri") or item.get("blocked-uri") or item.get("blockedURL")
-                ),
+                "blocked_uri": _as_str(item.get("blocked_uri") or item.get("blocked-uri") or item.get("blockedURL")),
                 "effective_directive": effective,
                 "violated_directive": violated,
                 "disposition": _as_str(item.get("disposition") or "enforce").lower(),
@@ -201,9 +199,7 @@ def ingest_csp_reports(
 
     registry_verified = True
     if registry is not None and registry_secret is not None:
-        registry_verified = bool(
-            registry_signature and registry.verify_signature(registry_secret, registry_signature)
-        )
+        registry_verified = bool(registry_signature and registry.verify_signature(registry_secret, registry_signature))
 
     client = worker_client or get_worker_client()
     dedup_map: dict[str, CspViolationReport] = {}
@@ -230,9 +226,7 @@ def ingest_csp_reports(
             continue
 
         matched_entry = (
-            registry.match_script(src=fields["blocked_uri"])
-            if (registry is not None and registry_verified)
-            else None
+            registry.match_script(src=fields["blocked_uri"]) if (registry is not None and registry_verified) else None
         )
         is_authorized = matched_entry is not None and bool(matched_entry.business_justification.strip())
 

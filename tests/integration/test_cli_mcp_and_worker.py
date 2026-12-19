@@ -19,9 +19,7 @@ def test_rust_worker_ipc_matches_python_fallback() -> None:
         assert client.sha384_sri(sample) == fallback.sha384_sri(sample)
         assert client.fingerprint_csp_report(
             "script-src", "https://evil.example/x.js", "https://shop.example/pay", ""
-        ) == fallback.fingerprint_csp_report(
-            "script-src", "https://evil.example/x.js", "https://shop.example/pay", ""
-        )
+        ) == fallback.fingerprint_csp_report("script-src", "https://evil.example/x.js", "https://shop.example/pay", "")
 
 
 def test_cli_end_to_end(tmp_path: Path, capsys: object) -> None:
@@ -33,19 +31,22 @@ def test_cli_end_to_end(tmp_path: Path, capsys: object) -> None:
     db_file = tmp_path / "worm.db"
     payload_file = tmp_path / "event.json"
     payload_file.write_text(json.dumps({"status": "ok"}), encoding="utf-8")
-    assert cli.main(
-        [
-            "append-worm",
-            "--db",
-            str(db_file),
-            "--event-type",
-            "scan",
-            "--target-url",
-            "https://shop.example/pay",
-            "--payload-file",
-            str(payload_file),
-        ]
-    ) == 0
+    assert (
+        cli.main(
+            [
+                "append-worm",
+                "--db",
+                str(db_file),
+                "--event-type",
+                "scan",
+                "--target-url",
+                "https://shop.example/pay",
+                "--payload-file",
+                str(payload_file),
+            ]
+        )
+        == 0
+    )
     assert cli.main(["verify-worm", "--db", str(db_file)]) == 0
     assert cli.main(["generate-csp-header", "--endpoint-url", "https://sentinel.example/csp"]) == 0
     assert cli.main(["verify-license"]) == 0

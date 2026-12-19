@@ -65,9 +65,7 @@ def main() -> None:
     print("Plane A unique violations:", ingest.unique_violations, "deduplicated:", ingest.deduplicated_count)
 
     # Plane B: Checkout HTML scan
-    html = (
-        f'<script src="https://cdn.shop.example/checkout.js" integrity="{sdk_sri}" crossorigin="anonymous"></script>'
-    )
+    html = f'<script src="https://cdn.shop.example/checkout.js" integrity="{sdk_sri}" crossorigin="anonymous"></script>'
     html_scan = scan_checkout_html(
         html,
         target_url="https://shop.example/checkout",

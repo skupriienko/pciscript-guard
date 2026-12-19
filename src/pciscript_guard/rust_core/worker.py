@@ -146,9 +146,7 @@ class RustWorkerClient:
         )
         if resp is not None and isinstance(resp.get("fingerprint"), str):
             return str(resp["fingerprint"])
-        return fallback.fingerprint_csp_report(
-            effective_directive, blocked_uri, document_uri, script_sample
-        )
+        return fallback.fingerprint_csp_report(effective_directive, blocked_uri, document_uri, script_sample)
 
     def close(self) -> None:
         """Terminate persistent worker subprocess if running."""

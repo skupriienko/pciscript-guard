@@ -213,9 +213,7 @@ class WormAuditVault:
 
         with closing(self._connect()) as conn, conn:
             conn.execute("BEGIN IMMEDIATE;")
-            row = conn.execute(
-                "SELECT seq, entry_hash FROM worm_audit_log ORDER BY seq DESC LIMIT 1;"
-            ).fetchone()
+            row = conn.execute("SELECT seq, entry_hash FROM worm_audit_log ORDER BY seq DESC LIMIT 1;").fetchone()
             next_seq = (int(row[0]) + 1) if row is not None else 1
             prev_hash = str(row[1]) if row is not None else GENESIS_HASH
             entry_hash = _compute_entry_hash(

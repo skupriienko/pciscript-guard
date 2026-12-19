@@ -44,8 +44,7 @@ _TOOLS: list[dict[str, Any]] = [
     {
         "name": "pci643_ingest_csp_reports",
         "description": (
-            "Ingest and deduplicate W3C application/reports+json (report-to) "
-            "or application/csp-report payloads."
+            "Ingest and deduplicate W3C application/reports+json (report-to) or application/csp-report payloads."
         ),
         "inputSchema": {
             "type": "object",
@@ -119,8 +118,7 @@ _TOOLS: list[dict[str, Any]] = [
     {
         "name": "pci643_generate_csp_header",
         "description": (
-            "Generate PCI DSS 4.0.1 Content-Security-Policy and "
-            "Reporting-Endpoints snippets for Cloudflare and Nginx."
+            "Generate PCI DSS 4.0.1 Content-Security-Policy and Reporting-Endpoints snippets for Cloudflare and Nginx."
         ),
         "inputSchema": {
             "type": "object",
@@ -213,11 +211,7 @@ def _dispatch_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
             db_path = arguments.get("db_path")
             event_type = arguments.get("event_type")
             payload = arguments.get("payload")
-            if (
-                not isinstance(db_path, str)
-                or not isinstance(event_type, str)
-                or not isinstance(payload, dict)
-            ):
+            if not isinstance(db_path, str) or not isinstance(event_type, str) or not isinstance(payload, dict):
                 return _tool_text_result({"error": "Invalid WORM append arguments."}, is_error=True)
             vault = WormAuditVault(db_path)
             entry = vault.append_event(event_type, target_url, payload)
@@ -235,9 +229,7 @@ def _dispatch_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
             merchant_name = arguments.get("merchant_name")
             qsa_target_url = arguments.get("target_url")
             if not isinstance(merchant_name, str) or not isinstance(qsa_target_url, str):
-                return _tool_text_result(
-                    {"error": "'merchant_name' and 'target_url' must be strings."}, is_error=True
-                )
+                return _tool_text_result({"error": "'merchant_name' and 'target_url' must be strings."}, is_error=True)
             registry = _parse_registry(arguments.get("registry"))
             html_scan = (
                 scan_checkout_html(str(arguments["html"]), target_url=qsa_target_url, registry=registry)

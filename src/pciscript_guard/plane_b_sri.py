@@ -148,9 +148,7 @@ def scan_checkout_html(
             )
             continue
 
-        dynamic_patterns = [
-            label for label, pattern in _DYNAMIC_EXEC_PATTERNS if pattern.search(body)
-        ]
+        dynamic_patterns = [label for label, pattern in _DYNAMIC_EXEC_PATTERNS if pattern.search(body)]
 
         computed_sha384 = ""
         sri_valid: bool | None = None
