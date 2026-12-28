@@ -13,9 +13,6 @@
 
 ## The Problem
 
-See details below.
-## Pain-First Overview
-
 Every third-party script monitor you inject into your checkout page *increases* your Magecart attack surface while charging $6,000–$24,000/year per domain. Yet PCI DSS 4.0.1 (`6.4.3` and `11.6.1`) only requires that:
 1. Every payment-page script is authorized, justified 1:1, and integrity-checked.
 2. Any unauthorized script or HTTP security-header change is detected and logged in tamper-evident evidence.
@@ -25,12 +22,6 @@ Every third-party script monitor you inject into your checkout page *increases* 
 ---
 
 ## Quickstart
-
-See details below.
-
-## Verified Examples
-
-See details below.
 
 ### Quickstart Installation
 
@@ -115,13 +106,13 @@ python examples/03_edge_cases_and_benchmark.py
 
 ## Competitive Comparison Matrix
 
-| Dimension | `pciscript-guard` | Enterprise Suite / SaaS | Ad-Hoc Scripts |
-| :--- | :--- | :--- | :--- |
-| **Deployment** | Zero-daemon local CLI / Python library | Heavy cloud service / vendor lock-in | Unmaintained glue scripts |
-| **Standard Coverage** | Deterministic PCI DSS v4.0.1 Client-Side Script Integrity checks | Broad suite with slow onboarding | Partial regex checks |
-| **CI/CD Exit Codes** | Deterministic pass/fail JSON & exit codes | Webhook/dashboard oriented | Inconsistent stderr output |
-| **Cost & License** | Open-core / local execution | Per-seat or per-volume SaaS fee | High maintenance cost |
-| **5. Onboarding** | Minutes (local install) | Weeks–months | Hours–days |
+| Dimension | `pciscript-guard` (`v1.0.1`) | `Jscrambler` | `Report URI` | `cside PCI Shield` | `Source Defense` |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Runtime Model** | **Clientless (CSP + CI)** | Active JS agent | Hosted CSP collector | SaaS monitor | JS agent / SaaS |
+| **Added Checkout JS** | **0 bytes** | Injected agent | **0 bytes** | Proxy/monitor | Injected agent |
+| **Req. 6.4.3 + `SRI SHA-384`** | **Yes** (Python + Rust) | **Yes** | Telemetry-based | **Yes** | Partial |
+| **Req. 11.6.1 WORM Vault** | **Yes** (SQLite SHA-256) | Cloud portal | Cloud portal | Cloud portal | Cloud portal |
+| **Local `stdio` MCP Server** | **Yes** (`MCP 2026-07-28`) | No | No | No | No |
 
 See [docs/COMPETITIVE_RESEARCH.md](docs/COMPETITIVE_RESEARCH.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for full details and verified citations.
 
