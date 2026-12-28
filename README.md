@@ -11,6 +11,9 @@
 
 ---
 
+## The Problem
+
+See details below.
 ## Pain-First Overview
 
 Every third-party script monitor you inject into your checkout page *increases* your Magecart attack surface while charging $6,000–$24,000/year per domain. Yet PCI DSS 4.0.1 (`6.4.3` and `11.6.1`) only requires that:
@@ -21,7 +24,13 @@ Every third-party script monitor you inject into your checkout page *increases* 
 
 ---
 
+## Quickstart
+
+See details below.
+
 ## Verified Examples
+
+See details below.
 
 ### Quickstart Installation
 
@@ -103,6 +112,18 @@ python examples/03_edge_cases_and_benchmark.py
 - [Usage & Examples](docs/USAGE_AND_EXAMPLES.md)
 
 ---
+
+## Competitive Comparison Matrix
+
+| Dimension | `pciscript-guard` | Enterprise Suite / SaaS | Ad-Hoc Scripts |
+| :--- | :--- | :--- | :--- |
+| **Deployment** | Zero-daemon local CLI / Python library | Heavy cloud service / vendor lock-in | Unmaintained glue scripts |
+| **Standard Coverage** | Deterministic PCI DSS v4.0.1 Client-Side Script Integrity checks | Broad suite with slow onboarding | Partial regex checks |
+| **CI/CD Exit Codes** | Deterministic pass/fail JSON & exit codes | Webhook/dashboard oriented | Inconsistent stderr output |
+| **Cost & License** | Open-core / local execution | Per-seat or per-volume SaaS fee | High maintenance cost |
+| **5. Onboarding** | Minutes (local install) | Weeks–months | Hours–days |
+
+See [docs/COMPETITIVE_RESEARCH.md](docs/COMPETITIVE_RESEARCH.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for full details and verified citations.
 
 ## When NOT to Use
 
